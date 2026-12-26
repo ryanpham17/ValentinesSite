@@ -1,3 +1,9 @@
+@font-face {
+    font-family: 'Single Day';
+    src: url('../../fonts/SingleDay-latin.woff2') format('woff2');
+    font-display: optional;
+}
+
 body {
     margin: 0;
     background: #fffbf2;
