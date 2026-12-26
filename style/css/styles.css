@@ -9,10 +9,15 @@
     line-gap-override: 0%;
 }
 
+/* Repaint the page color behind each transparent GIF frame. */
+body,
+main img {
+    background-color: #fffbf2;
+    background-color: color-mix(in srgb, #B39D8E 5%, #fffef8);
+}
+
 body {
     margin: 0;
-    background: #fffbf2;
-    background: color-mix(in srgb, #B39D8E 5%, #fffef8);
     color: #c44968;
     font-family: 'Single Day', 'Handwriting Fallback', 'Segoe Print', 'Comic Sans MS', cursive;
     text-align: center;
@@ -75,11 +80,22 @@ main img {
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
     transition: background-color 0.3s ease;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:active {
     background: #ff9fad;
+}
+
+@media (pointer: coarse) {
+    .btn {
+        -webkit-user-drag: none;
+    }
 }
 
 /* The empty second grid column keeps Yes in its original position. */
