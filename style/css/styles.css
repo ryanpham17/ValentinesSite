@@ -1,7 +1,12 @@
+/* Match Single Day's text dimensions while the Google font downloads. */
 @font-face {
-    font-family: 'Single Day';
-    src: url('../../fonts/SingleDay-latin.woff2') format('woff2');
-    font-display: optional;
+    font-family: 'Handwriting Fallback';
+    src: local('Segoe Print Bold'), local('Comic Sans MS Bold'), local('Arial Bold'), local('Roboto Bold');
+    font-weight: 700;
+    size-adjust: 73.4%;
+    ascent-override: 103.7%;
+    descent-override: 32.6%;
+    line-gap-override: 0%;
 }
 
 body {
@@ -9,7 +14,7 @@ body {
     background: #fffbf2;
     background: color-mix(in srgb, #B39D8E 5%, #fffef8);
     color: #c44968;
-    font-family: 'Single Day', 'Segoe Print', 'Comic Sans MS', cursive;
+    font-family: 'Single Day', 'Handwriting Fallback', 'Segoe Print', 'Comic Sans MS', cursive;
     text-align: center;
 }
 
@@ -23,6 +28,12 @@ main {
     justify-content: center;
     align-items: center;
     gap: min(24px, 4vh);
+}
+
+/* Keep the centered text boxes stable while the font loads. */
+main h1,
+main p {
+    width: 100%;
 }
 
 h1 {
@@ -41,18 +52,18 @@ main img {
 }
 
 .buttons {
-    --button-width: min(96px, 38vw);
     display: grid;
-    grid-template-columns: repeat(2, var(--button-width));
+    grid-template-columns: repeat(2, 1fr);
     gap: min(54px, 10vw);
     margin-top: min(20px, 2vh);
 }
 
 .btn {
     box-sizing: border-box;
+    flex-shrink: 0;
     display: grid;
     place-items: center;
-    width: var(--button-width);
+    width: min(96px, 38vw);
     height: min(50px, 20dvh);
     padding: 0;
     border: 0;

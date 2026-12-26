@@ -9,8 +9,8 @@
    Choose **Yes** to open the celebration page.
 
 No install, build step, or web server is required. Keep the folders together
-so the browser can load the scripts, styles, GIFs, and font offline.
-The Latin version of Single Day is bundled under the [SIL Open Font License](fonts/OFL.txt).
+so the browser can load the scripts, styles, and GIFs. Both pages load
+Single Day from Google Fonts and use a fallback font when offline.
 
 ## Customize
 
