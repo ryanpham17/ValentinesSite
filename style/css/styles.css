@@ -1,66 +1,73 @@
 body {
+    margin: 0;
+    background: #fffbf2;
+    background: color-mix(in srgb, #B39D8E 5%, #fffef8);
+    color: #c44968;
+    font-family: 'Single Day', 'Segoe Print', 'Comic Sans MS', cursive;
+    text-align: center;
+}
+
+main {
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    padding: min(20px, 4vmin);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background-color: #dfe6c8;
+    gap: min(24px, 4vh);
 }
 
-/* Position the "No" button absolutely within body */
-#noButton {
-    position: absolute;
-    margin-left: 150px;
-    transition: left 0.5s, top 0.5s;
-    /* Smooth movement */
+h1 {
+    margin: 0;
+    font-size: min(50px, 9vw, 10vh);
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
-#yesButton {
-    position: absolute;
-    margin-right: 150px;
-    /* Smooth movement */
-}
-
-.header_text {
-    font-family: 'Single Day';
-    font-size: 50px;
-    font-weight: bold;
-    color: #FFB6C1;
-    text-align: center;
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
-
-.gif_container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+/* Let the illustration shrink first in short landscape windows. */
+main img {
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
 }
 
 .buttons {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    margin-top:70px; /* Adjusted margin-top for space */
+    --button-width: min(96px, 38vw);
+    display: grid;
+    grid-template-columns: repeat(2, var(--button-width));
+    gap: min(54px, 10vw);
+    margin-top: min(20px, 2vh);
 }
 
 .btn {
-    font-family: 'Single Day';
-    background-color: #FFB6C1;
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 8px;
-    cursor: pointer;
-    border: none;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: var(--button-width);
+    height: min(50px, 20dvh);
+    padding: 0;
+    border: 0;
     border-radius: 12px;
+    background: #ffb6c1;
+    color: #782338;
+    font-family: inherit;
+    font-size: min(20px, 6vw, 9vh);
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
 .btn:hover {
-    background-color: #FAF9F6;
+    background: #ff9fad;
+}
+
+/* The empty second grid column keeps Yes in its original position. */
+#noButton.moving {
+    position: fixed;
+    top: 0;
+    left: 0;
 }
