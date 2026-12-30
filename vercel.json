@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/yes", "destination": "/index.html" },
+    { "source": "/yes.html", "destination": "/index.html" }
+  ]
+}

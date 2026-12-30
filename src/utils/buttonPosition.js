@@ -1,15 +1,7 @@
-const noButton = document.getElementById('noButton');
-const yesButton = document.getElementById('yesButton');
-let movement;
+// Calculate safe positions for No during movement, resizing and zooming.
 
-// Pinch zoom can make the visible area smaller than a normal CSS button.
-function fitButton() {
-    const viewport = window.visualViewport;
-    if (!viewport) return;
-    noButton.style.maxWidth = `${viewport.width * 0.8}px`;
-    noButton.style.maxHeight = `${viewport.height * 0.8}px`;
-}
-
+// These limits apply to the top-left corner of No. Subtract its size so
+// its right and bottom edges also stay inside the visible screen.
 function movementBounds(button) {
     const viewport = window.visualViewport;
     const roomX = Math.max(0, (viewport?.width ?? innerWidth) - button.width);
@@ -25,7 +17,7 @@ function movementBounds(button) {
     };
 }
 
-function translate(x, y) {
+export function translate(x, y) {
     return `translate(${x}px, ${y}px)`;
 }
 
@@ -34,9 +26,9 @@ function overlapsYes(x, y, button, yes) {
         y < yes.bottom && y + button.height > yes.top;
 }
 
-function destination(start) {
+// Try several spots to find one far enough away that leaves Yes clickable.
+export function randomPosition(start, yes) {
     const { left, right, top, bottom } = movementBounds(start);
-    const yes = yesButton.getBoundingClientRect();
     const minDistance = Math.min(100, Math.max(right - left, bottom - top) / 3);
     for (let attempt = 0; attempt < 12; attempt++) {
         const x = left + Math.random() * (right - left);
@@ -50,32 +42,11 @@ function destination(start) {
     return translate(right, start.top - top > bottom - start.top ? top : bottom);
 }
 
-function moveButton() {
-    // Read the visible position before leaving the grid or interrupting a move.
-    fitButton();
-    const start = noButton.getBoundingClientRect();
-    movement?.cancel();
-    noButton.classList.add('moving');
-    noButton.style.transform = destination(start);
-    movement = noButton.animate([
-        { transform: translate(start.left, start.top) },
-        { transform: noButton.style.transform }
-    ], { duration: 500, easing: 'ease' });
-}
-
-function keepInView() {
-    if (!movement) return;
-    fitButton();
-    const current = noButton.getBoundingClientRect();
+// On rotation or zoom, keep the current position as much as possible.
+export function constrainedPosition(current, yes) {
     const { left, right, top, bottom } = movementBounds(current);
     let x = Math.max(left, Math.min(current.left, right));
     const y = Math.max(top, Math.min(current.top, bottom));
-    if (overlapsYes(x, y, current, yesButton.getBoundingClientRect())) x = right;
-    movement.cancel();
-    noButton.style.transform = translate(x, y);
+    if (overlapsYes(x, y, current, yes)) x = right;
+    return translate(x, y);
 }
-
-noButton.addEventListener('pointerenter', moveButton);
-window.addEventListener('resize', keepInView);
-window.visualViewport?.addEventListener('resize', keepInView);
-window.visualViewport?.addEventListener('scroll', keepInView);

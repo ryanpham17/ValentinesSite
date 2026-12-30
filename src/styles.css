@@ -1,4 +1,4 @@
-/* Match Single Day's text dimensions while the Google font downloads. */
+/* Keep text dimensions stable while Single Day loads from Google Fonts. */
 @font-face {
     font-family: 'Handwriting Fallback';
     src: local('Segoe Print Bold'), local('Comic Sans MS Bold'), local('Arial Bold'), local('Roboto Bold');
@@ -48,6 +48,13 @@ h1 {
     text-wrap: balance;
 }
 
+p {
+    margin: 0;
+    font-size: min(25px, 6vw, 8vh);
+    line-height: 1.25;
+    font-weight: bold;
+}
+
 /* Let the illustration shrink first in short landscape windows. */
 main img {
     max-width: 100%;
@@ -56,6 +63,7 @@ main img {
     object-fit: contain;
 }
 
+/* Reserve both columns so Yes stays put when No leaves the grid. */
 .buttons {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -63,6 +71,7 @@ main img {
     margin-top: min(20px, 2vh);
 }
 
+/* Yes, No and Back share their size, colors and touch behavior. */
 .btn {
     box-sizing: border-box;
     flex-shrink: 0;
@@ -98,8 +107,8 @@ main img {
     }
 }
 
-/* The empty second grid column keeps Yes in its original position. */
-#noButton.moving {
+/* The moving button's transform is measured from the viewport's top left. */
+.btn.moving {
     position: fixed;
     top: 0;
     left: 0;
