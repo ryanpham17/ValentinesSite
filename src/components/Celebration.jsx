@@ -6,7 +6,7 @@ export default function Celebration() {
     return (
         <main>
             <title>February 14</title>
-            <h1>BOOYAH!</h1>
+            <h1>YUSSSS</h1>
             <img
                 src={snoopyCuddle}
                 width="240"
